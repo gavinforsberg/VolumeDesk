@@ -1,0 +1,8 @@
+/build/
+/dist/
+/sandbox/
+/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo

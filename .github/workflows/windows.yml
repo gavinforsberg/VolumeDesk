@@ -1,0 +1,36 @@
+name: Windows installer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Locate or install NSIS
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe') -and
+              -not (Test-Path 'C:\Program Files\NSIS\makensis.exe')) {
+            choco install nsis --yes --no-progress
+          }
+      - name: Compile, check transfers and build the installer
+        shell: cmd
+        run: call Build.cmd setup
+      - name: Verify installation and removal
+        shell: powershell
+        run: .\tests\Setup.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: VolumeDesk-Windows-x64
+          path: dist/VolumeDesk-Windows-x64-Setup.exe
+          if-no-files-found: error
