@@ -2,13 +2,20 @@
 
 VolumeDesk is a Windows desktop app for browsing mounted APFS and HFS+ volumes. It lets you copy files in either direction, create folders and cancel a transfer in progress.
 
-**[Download VolumeDesk for Windows x64](https://github.com/gavinforsberg/VolumeDesk/releases/latest/download/VolumeDesk-Windows-x64-Setup.exe)** · [Release notes and checksums](https://github.com/gavinforsberg/VolumeDesk/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/gavinforsberg/VolumeDesk)](https://github.com/gavinforsberg/VolumeDesk/releases/latest)
+[![Build and tests](https://github.com/gavinforsberg/VolumeDesk/actions/workflows/windows.yml/badge.svg)](https://github.com/gavinforsberg/VolumeDesk/actions/workflows/windows.yml)
+[![License](https://img.shields.io/badge/license-MIT-037c61)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20x64-3167ed)](#install)
 
 ## Install
 
-1. On Windows 10 or 11 x64 with .NET Framework 4.8 or later, run **VolumeDesk-Windows-x64-Setup.exe**. The installer is unsigned. Windows may show an unknown publisher prompt.
-2. Choose **Install** and then **Finish**. Start VolumeDesk from the Start menu on future launches.
-3. To update, close VolumeDesk and run the newer installer. To remove it, open **Settings → Apps → Installed apps** and choose **Uninstall** for VolumeDesk.
+| VolumeDesk 0.1.0 | Download | Installation |
+| --- | --- | --- |
+| Windows 10 or 11 x64 | [Windows installer (.exe)](https://github.com/gavinforsberg/VolumeDesk/releases/download/v0.1.0/VolumeDesk-Windows-x64-Setup.exe) | With .NET Framework 4.8 or later installed, run Setup. Choose **Install**, then **Finish**. Open **VolumeDesk** from Start. |
+
+The installer is unsigned. Windows may show an unknown publisher prompt. [Release notes and checksums](https://github.com/gavinforsberg/VolumeDesk/releases/tag/v0.1.0)
+
+To update, close VolumeDesk and run the newer installer. To remove it, open **Settings → Apps → Installed apps** and choose **Uninstall** for VolumeDesk.
 
 Setup installs for your Windows account under `%LOCALAPPDATA%\Programs\VolumeDesk`. It runs offline and requires no administrator access.
 
@@ -29,7 +36,9 @@ VolumeDesk stages each file under a temporary name and moves it into place after
 
 This version copies individual files' main data streams. Directory trees, symbolic links, resource forks, extended attributes, permissions and original timestamps are outside its transfer support.
 
-## Build and test locally
+## Development
+
+### Build and test locally
 
 Extract the source to a writable folder. Run the following commands from a Windows command prompt in the project root.
 
@@ -43,3 +52,7 @@ Extract the source to a writable folder. Run the following commands from a Windo
 Windows Sandbox requires virtualization and a supported Windows edition with the feature enabled. Its launcher maps `sandbox\app` read-only and disables networking and clipboard redirection. Choose **Show all drive letters** and use a disposable folder inside the sandbox to try the interface. Closing the sandbox discards its session.
 
 The Windows workflow runs `tests\Setup.ps1` on a clean account. It checks installation, reinstall, Start menu registration, launch, removal and preservation of unrelated files. Testing physical Mac disks requires Windows with a suitable driver and attached media.
+
+## License
+
+VolumeDesk is available under the [MIT License](LICENSE).
