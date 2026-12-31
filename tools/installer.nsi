@@ -9,7 +9,7 @@ SetCompressor zlib
 !include "FileFunc.nsh"
 
 !define APP_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\VolumeDesk"
-!define APP_VERSION "0.1.0"
+!define APP_VERSION "0.2.0"
 Name "VolumeDesk"
 OutFile "..\dist\VolumeDesk-Windows-x64-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\VolumeDesk"
@@ -68,6 +68,7 @@ Section "VolumeDesk"
   ${EndIf}
 
   ClearErrors
+  File "..\updates\VolumeDesk.Update.exe"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\VolumeDesk.lnk" "$INSTDIR\VolumeDesk.exe" "" "$INSTDIR\VolumeDesk.exe"
   WriteRegStr HKCU "${APP_KEY}" "DisplayName" "VolumeDesk"
@@ -98,6 +99,7 @@ Section "Uninstall"
     MessageBox MB_ICONEXCLAMATION "Close VolumeDesk and run the uninstaller again." /SD IDOK
     Abort
   ${EndIf}
+  Delete "$INSTDIR\VolumeDesk.Update.exe"
   Delete "$SMPROGRAMS\VolumeDesk.lnk"
   DeleteRegKey HKCU "${APP_KEY}"
   Delete "$INSTDIR\Uninstall.exe"

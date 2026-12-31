@@ -5,8 +5,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("VolumeDesk")]
 [assembly: AssemblyProduct("VolumeDesk")]
 [assembly: AssemblyDescription("File transfers for mounted APFS and HFS+ volumes")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyFileVersion("0.2.0.0")]
 
 namespace VolumeDesk
 {

@@ -22,6 +22,8 @@ if errorlevel 1 goto failed
 if errorlevel 1 goto failed
 if /i "%~1"=="test" goto done
 
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File updates\release.ps1 Build
+if errorlevel 1 goto failed
 set "NSIS=makensis.exe"
 if exist "%ProgramFiles%\NSIS\makensis.exe" set "NSIS=%ProgramFiles%\NSIS\makensis.exe"
 if exist "%ProgramFiles(x86)%\NSIS\makensis.exe" set "NSIS=%ProgramFiles(x86)%\NSIS\makensis.exe"

@@ -9,11 +9,13 @@ VolumeDesk is a Windows desktop app for browsing mounted APFS and HFS+ volumes. 
 
 ## Install
 
-| VolumeDesk 0.1.0 | Download | Installation |
+| VolumeDesk 0.2.0 | Download | Installation |
 | --- | --- | --- |
-| Windows 10 or 11 x64 | [Windows installer (.exe)](https://github.com/gavinforsberg/VolumeDesk/releases/download/v0.1.0/VolumeDesk-Windows-x64-Setup.exe) | With .NET Framework 4.8 or later installed, run Setup. Choose **Install**, then **Finish**. Open **VolumeDesk** from Start. |
+| Windows 10 or 11 x64 | [Windows installer (.exe)](https://github.com/gavinforsberg/VolumeDesk/releases/download/v0.2.0/VolumeDesk-Windows-x64-Setup.exe) | With .NET Framework 4.8 or later installed, run Setup. Choose **Install**, then **Finish**. Open **VolumeDesk** from Start. |
 
-The installer is unsigned. Windows may show an unknown publisher prompt. [Release notes and checksums](https://github.com/gavinforsberg/VolumeDesk/releases/tag/v0.1.0)
+**Windows updates** · Choose **Sidebar → Check for Updates** in VolumeDesk 0.2.0 or later. The app checks GitHub only on request. Confirm the download, then save your work and exit VolumeDesk when prompted. The updater verifies the signed release manifest and the download’s SHA-256 hash before starting Windows Setup. Older versions need a manual download first.
+
+The installer is unsigned. Windows may show an unknown publisher prompt. [Release notes and checksums](https://github.com/gavinforsberg/VolumeDesk/releases/tag/v0.2.0)
 
 To update, close VolumeDesk and run the newer installer. To remove it, open **Settings → Apps → Installed apps** and choose **Uninstall** for VolumeDesk.
 
@@ -37,6 +39,8 @@ VolumeDesk stages each file under a temporary name and moves it into place after
 This version copies individual files' main data streams. Directory trees, symbolic links, resource forks, extended attributes, permissions and original timestamps are outside its transfer support.
 
 ## Development
+
+See [Windows update signing](updates/README.md) before publishing a release.
 
 ### Build and test locally
 

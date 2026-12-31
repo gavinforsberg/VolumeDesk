@@ -101,7 +101,7 @@ namespace VolumeDesk
             sidebar.Padding = new Padding(19, 22, 19, 18);
             sidebar.BackColor = Navy;
             sidebar.ForeColor = Color.White;
-            var column = Column(6, 2);
+            var column = Column(7, 2);
             var brand = Row();
             brand.Controls.Add(new PictureBox
             {
@@ -132,6 +132,17 @@ namespace VolumeDesk
             guide.Margin = Padding.Empty;
             guide.Click += delegate { ShowGuide(); };
             column.Controls.Add(guide, 0, 5);
+            var updates = ButtonFor("Check for Updates", Color.White, Navy);
+            updates.Dock = DockStyle.Fill;
+            updates.Click += delegate {
+                try {
+                    Process.Start(System.IO.Path.Combine(Application.StartupPath, "VolumeDesk.Update.exe"),
+                        Process.GetCurrentProcess().Id.ToString());
+                } catch (System.ComponentModel.Win32Exception) {
+                    MessageBox.Show(this, "Reinstall the Windows release to restore the updater.", "Check for Updates");
+                }
+            };
+            column.Controls.Add(updates, 0, 6);
             sidebar.Controls.Add(column);
         }
 
